@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AutoApp Studio AI</string>
+    <string name="accessibility_service_description">AutoApp Studio AI Chrome and Console Automation Helper</string>
+</resources>
