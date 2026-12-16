@@ -390,7 +390,6 @@ class MainActivity : ComponentActivity() {
             setPadding(dp(18), dp(20), dp(18), dp(30))
         }
 
-        // Top Header + 1-Time API Setup Button
         val topBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -428,7 +427,6 @@ class MainActivity : ComponentActivity() {
         topBar.addView(titleCol, LinearLayout.LayoutParams(0, -2, 1f).apply { rightMargin = dp(8) })
         topBar.addView(setupBtn, LinearLayout.LayoutParams(dp(92), dp(38)))
 
-        // Chrome & Google Console Autonomous Helper Bar
         val consoleCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = cardBg("#0F172A", "#0284C7", 14)
@@ -487,7 +485,6 @@ class MainActivity : ComponentActivity() {
         consoleCard.addView(consoleSub)
         consoleCard.addView(consoleBtnRow)
 
-        // STEP 1 CARD: GEMINI AI APP REQUIREMENT STUDIO
         val step1Card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = cardBg("#111827", "#334155", 16)
@@ -601,7 +598,6 @@ class MainActivity : ComponentActivity() {
         step1Card.addView(generateCodeBtn, LinearLayout.LayoutParams(-1, dp(46)))
         step1Card.addView(aiBlueprintStatusText)
 
-        // STEP 2 CARD: 1-CLICK GITHUB AUTO-REPO, APK BUILDER & ERROR AUTO-FIXER
         val step2Card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = cardBg("#111827", "#334155", 16)
@@ -660,7 +656,6 @@ class MainActivity : ComponentActivity() {
         step2Card.addView(buildPipelineStatusText)
         step2Card.addView(postBuildRow)
 
-        // STEP 3 CARD: SELF-EVOLVING STUDIO (APP UPGRADES ITSELF FROM YOUR SUGGESTIONS)
         val selfEvolveCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = cardBg("#161329", "#A855F7", 16)
@@ -1207,7 +1202,7 @@ class MainActivity : ComponentActivity() {
                 buildPipelineStatusText.text = "Step 2/3: Committing Gradle, Logo, Manifest & Kotlin files..."
             }
 
-            val filesToCommit = buildGeneratedProjectFilesMap()
+            val filesToCommit = buildGeneratedProjectFilesMap(repoSlug)
             for ((filePath, content) in filesToCommit) {
                 val ok = commitFileToGithub(ghToken, ghUser, repoSlug, filePath, content, "AutoApp Studio AI: $filePath")
                 if (!ok) {
@@ -1228,7 +1223,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun buildGeneratedProjectFilesMap(): LinkedHashMap<String, String> {
+    private fun buildGeneratedProjectFilesMap(repoSlug: String): LinkedHashMap<String, String> {
         val map = LinkedHashMap<String, String>()
         val firebaseJson = optionalFirebaseJsonInput.text.toString().trim()
         val hasFirebase = firebaseJson.startsWith("{") && firebaseJson.contains("project_info")
